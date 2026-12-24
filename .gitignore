@@ -1,0 +1,15 @@
+/assets/
+/reference/
+/build/
+/.extract-*/
+*.gba
+*.sav
+*.srm
+*.o
+*.elf
+*.ram
+*.bin
+*.pcm
+__pycache__/
+.venv/
+.ruff_cache/
