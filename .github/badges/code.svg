@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="28" viewBox="0 0 156 28" role="img">
+  <title>C + ARM/Thumb</title>
+  <rect width="156" height="28" rx="8" fill="#191c30"/>
+  <path transform="translate(9 6)" fill="#c4a7ff" fill-rule="evenodd" d="M5 3v3H3v4h2v3H3v-2H1V5h2V3z M11 3h2v2h2v6h-2v2h-2v-3h2V6h-2z M8 2h2L8 14H6z"/>
+  <text x="33" y="18.5" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#c4a7ff">C + ARM/Thumb</text>
+</svg>

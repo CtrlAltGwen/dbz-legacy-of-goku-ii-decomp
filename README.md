@@ -1,5 +1,10 @@
 # Dragon Ball Z: The Legacy of Goku II
 
+![GBA · ALFP](.github/badges/cart.svg)
+![C + ARM/Thumb](.github/badges/code.svg)
+![Source only](.github/badges/chip.svg)
+[![Noncommercial](.github/badges/heart.svg)](LICENSE)
+
 C and ARM/Thumb sources for the European Game Boy Advance release
 (`ALFP`, revision 0), with a Python tool for extracting graphics from
 your own cartridge dump.
@@ -68,3 +73,12 @@ for header inspection and binary comparisons.
 
 AI tools provided substantial help with decompilation, code review,
 translation and documentation.
+
+## License
+
+You can use, modify and share CtrlAltGwen’s original contributions for
+noncommercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+When sharing a copy, include the license or its URL and retain any required notices.
+
+This license grants no rights to the original game code, ROMs, graphics,
+audio, dialogue or trademarks.

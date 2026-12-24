@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="28" viewBox="0 0 124 28" role="img">
+  <title>GBA · ALFP</title>
+  <rect width="124" height="28" rx="8" fill="#191c30"/>
+  <path transform="translate(9 6)" fill="#61dafa" fill-rule="evenodd" d="M3 1h10v2h2v12H1V3h2z M4 3v6h8V3z M5 12v2h1v-2zm3 0v2h1v-2zm3 0v2h1v-2z"/>
+  <text x="33" y="18.5" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#61dafa">GBA · ALFP</text>
+</svg>
