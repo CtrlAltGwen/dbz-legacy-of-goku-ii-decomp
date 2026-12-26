@@ -5,44 +5,81 @@
 ![Source only](.github/badges/chip.svg)
 [![Noncommercial](.github/badges/heart.svg)](LICENSE)
 
-C and ARM/Thumb sources for the European Game Boy Advance release
-(`ALFP`, revision 0), with a Python tool for extracting graphics from
-your own cartridge dump.
+Build an editable Game Boy Advance project from your own European cartridge
+dump. This repository contains the engine in C and ARM/Thumb assembly, Python
+extraction tools and build rules. You supply the game data once. After
+extraction, you can edit and rebuild the game offline.
 
-## Compile the engine
+## Quick start
 
-Use GNU Make and the GNU Arm bare-metal toolchain. The research build used
-GCC 14.2. On Debian or Ubuntu, install the packages and run Make from the
-repository root.
+Use an unmodified **European ALFP revision 0** dump (8 MiB). The extractor
+checks its SHA-256 before writing any files.
 
-```sh
-sudo apt install make gcc-arm-none-eabi binutils-arm-none-eabi
-make
+```text
+a51382a23fbfba425074fc75821ac653b56134648c31ef80a26181e256a54925
 ```
 
-The build produces individual object files under `build/`. Run `make clean`
-to remove them. This source release contains no cartridge data or linked
-game image. Extracting graphics is optional and does not produce a playable ROM.
-
-## Extract graphics
-
-Install Python 3 and Pillow. Pass the path to an unmodified European dump.
+You need Python 3.10 or later, Pillow, GNU Make, Arm GCC and binutils.
+**GCC 14.2 is required.** Some functions must match the size of the original
+code, and other compiler versions may produce different sizes. On Debian or
+Ubuntu, run the following from the repository root and check the version.
+Replace the example path with the path to your dump.
 
 ```sh
-sudo apt install python3-pil
-python3 tools/extract_graphics.py /path/to/legacy2.gba
+sudo apt install python3 python3-pil make gcc gcc-arm-none-eabi binutils-arm-none-eabi
+arm-none-eabi-gcc --version
+python3 tools/extract_project.py /path/to/legacy2.gba
 ```
 
-The script checks the SHA-256 digest before creating any output.
-The expected digest is
-`a51382a23fbfba425074fc75821ac653b56134648c31ef80a26181e256a54925`.
+Open **`editable/build/rom.gba`** in a GBA emulator. The extractor copies
+the engine into `editable/src/`, extracts the resources and removes its
+temporary copy of the dump before compiling. The original file stays untouched.
+Without any edits, GCC 14.2.1 produces this SHA-256.
 
-The [graphics index](tools/graphics.csv) lists 7,783 resources, including
-6,061 sprite blocks, 107 portraits and six fonts. PNG files are grouped
-under `assets/` and named by their hexadecimal GBA address. Map pages and
-animation tiles are exported as tile sheets. Some sprites use a palette
-remapping table. Git ignores the output. Move an existing `assets/` directory
-before running the tool again.
+```text
+07c65039728ebcb0878b6039f1b51de6334252d33180fc7ddeaa5daa5f0e3651
+```
+
+## Make your first edit
+
+1. Open `editable/assets/text/dialogues.csv` in a UTF-8 CSV editor.
+2. Change a line in the `english` column. Keep identifiers and control codes
+   intact.
+3. Save the CSV and run the following command from the repository root.
+
+```sh
+make -C editable compile
+```
+
+Reopen `editable/build/rom.gba` to test the change. The game retains its
+English, French, German, Italian and Spanish text.
+
+| What to edit | Where to start |
+| --- | --- |
+| Dialogue and menus | `editable/assets/text/` |
+| Event scripts and enemy behavior | `editable/data/scripts/`, `editable/data/behaviors/` |
+| Maps and sprites | `editable/assets/maps/`, `editable/assets/sprites/` |
+| Screens, portraits and fonts | `editable/assets/images/` |
+| Sound and music | `editable/assets/music/`, `editable/data/music/` |
+| Gameplay | `editable/src/` |
+
+See the [editing guide](tools/project/README.md) for formats and limits.
+Changes to the repository's top-level `src/` apply to future extractions.
+To change an existing project, edit its own copy of `src/`.
+
+**Back up your edits.** Git ignores `editable/` and `editable-backup/`.
+The extractor refuses to overwrite an existing folder. To start over safely,
+pass `--out /path/to/new-project` and use that path with `make -C`.
+
+## Other tools
+
+| Command | Result |
+| --- | --- |
+| `make` | Compile engine objects into `build/`. |
+| `make clean` | Remove the top-level `build/` folder. |
+| `python3 tools/extract_graphics.py /path/to/legacy2.gba` | Export the 7,783 resources of the [graphics index](tools/graphics.csv) into a separate `assets/` directory. |
+
+Only `make -C editable compile` incorporates edits made in `editable/`.
 
 ## Reading the sources
 
@@ -53,18 +90,22 @@ before running the tool again.
   and ARM assembly. [Analysis](src/analysis) contains separate research probes
   excluded from the default build.
 
-## Coverage
+## Build status and coverage
+
+The 16 MiB image combines the recompiled engine with extracted resources. It
+is not a byte-for-byte copy of the 8 MiB cartridge. Some routines remain in
+assembly, including code disassembled from your dump during extraction.
+
+In a local mGBA comparison of 16,200 frames, eight video frames and 13,279
+per-frame audio buffers differed from the cartridge. Engine and world traces
+matched. This single route does not establish full gameplay or audio
+equivalence, and the build was not tested on real hardware.
 
 The research builds covered 132,046 of the 132,132 bytes in the original
 Ghidra Thumb inventory (99.93%). The remaining 86 bytes consist of 20 assembly
 veneers and three false entries. All identified Thumb function bodies in the
-audited inventory have C implementations across the research builds.
-
-The main research build retained 96 assembly routines with separately tested
-C equivalents. Its 16,200-frame emulator run differed from the cartridge in
-eight video frames and 13,268 audio blocks. Engine and world traces matched
-on that route. These measurements refer to the research build. The full
-test harness and game data are outside this repository.
+audited inventory have C implementations across the research builds. The full
+test harness is outside this repository.
 
 See [GBA Decompilation Tools](https://github.com/CtrlAltGwen/gba-decomp-tools)
 for header inspection and binary comparisons.

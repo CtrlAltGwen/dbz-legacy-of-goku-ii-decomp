@@ -1,0 +1,274 @@
+address,bytes,shape,readers,note
+08028bb4,4,W1,melee_start,
+08028bb8,8,W1,strike_around,
+08028bcc,4,W1,begin_fixed_beam tick_fixed_beam,
+08028bd0,32,P,enemy_actions.c,"beam start, by direction"
+08028bf0,32,P,enemy_actions.c,rest of the beam
+08028c1c,4,W1,begin_shot_state enter_shot exit_shot,
+08028c20,32,P,enemy_actions.c,"place(actor, …)"
+08028c40,16,P,start_bounce,bounce axis
+08028c50,8,W1,defeat_with_flash,
+08028c64,4,W1,tick_line_state,
+08028c68,32,P,enemy_actions.c,"place(actor, …)"
+08028c94,4,W1,begin_puffs exit_puffs tick_puffs,
+08028c98,32,P,enemy_actions.c,"place(actor, …)"
+08028cdc,4,W1,,unknown
+08028ce0,32,P,terrain_hit,"recoil against scenery, by direction"
+08028d00,4,W1,begin_kind_beam,
+08028d10,64,P,,unknown
+08028d5c,64,P,,unknown
+08028d9c,16,P,start_pushback,push axis
+08028ddc,4,W1,begin_sound receive_sound visit_sound,
+08028e04,4,W1,begin_shake end_shake,
+08028e08,4,W1,tick_touch,
+08028e30,4,W1,tick_rush,
+08028e34,8,W1,begin_hold end_hold tick_held tick_hold,
+08028e48,4,W1,tick_throw,
+08028e58,4,W1,tick_launch_state,
+08028e5c,32,P,behaviors.c,offset by direction
+08028e88,4,W1,begin_dash end_dash tick_dash,
+08028ea4,4,W1,,unknown
+08028ea8,96,P,tick_stroll,stroll steps: three per direction
+08028f08,4,W1,,rule: function pointer
+08028f0c,4,W1,tick_careful_path,
+08028f10,4,W1,,rule: function pointer
+08028f14,4,W1,bound_wander_free wander_free wander_settle wander_take,
+08028f18,8,A,explode_51 tick_51,"attack table: four bytes and one word, read by strike"
+08028f20,8,A,tick_line_shot tick_lob tick_small_shot,"attack table: four bytes and one word, read by strike"
+08028f28,8,A,melee_start press_a tick_dash tick_hold tick_rush tick_touch,"attack table: four bytes and one word, read by strike"
+08028f30,8,A,ki_tick step_beam strike_around tick_puff,"attack table: four bytes and one word, read by strike"
+08028f38,8,A,follow_charge,"attack table: four bytes and one word, read by strike"
+08028f40,8,A,special.c,"attack table: four bytes and one word, read by strike"
+08028f48,8,A,tick_fan_shot,"attack table: four bytes and one word, read by strike"
+08028f50,8,A,tick_45,"attack table: four bytes and one word, read by strike"
+08028f58,8,A,tick_46,"attack table: four bytes and one word, read by strike"
+08028f60,8,A,tick_47,"attack table: four bytes and one word, read by strike"
+08028f68,8,A,tick_48,"attack table: four bytes and one word, read by strike"
+08028f70,8,A,tick_49,"attack table: four bytes and one word, read by strike"
+08028f78,8,A,enter_50,"attack table: four bytes and one word, read by strike"
+08028f80,8,A,tick_50,"attack table: four bytes and one word, read by strike"
+08028f88,8,A,special.c,"attack table: four bytes and one word, read by strike"
+08028f90,8,A,start_5 start_6,"attack table: four bytes and one word, read by strike"
+08028f98,4,W1,enter_play_map load_play_map load_scene_map map_load_zones map_place_actor map_restore map_save map_spawn_actor map_spawn_item,
+08028f9c,8,W1,map.c,
+08028fa4,4,W1,map.c,
+08028fa8,12,W1,map.c,
+08028fb4,8,W1,display_add_zones display_end_frame display_set_layer load_map_parts show_map_layers,
+08028fbc,8,W1,map_layers.c,
+08028fc4,16,H4,map_layers.c map_load.c,"background layers: BGxCNT registers, four per mode"
+08028fd4,2048,Z,create_tile_layer load_tile_blocks,empty tile block (NO_TILES)
+080297d4,16,W4,load_tile_blocks,"load_tile_blocks: four wanted blocks, 255 = none"
+080297e4,4,W1,create_affine_layer load_affine_line,
+080297e8,4,W1,map_layers.c,
+080297ec,1024,Z,compute_affine_lines load_affine_blocks,empty cells (NO_CELLS)
+08029bec,640,W8,compute_affine_lines,"tilted plane: scale of each line, from line 56"
+08029e6c,640,W8,compute_affine_lines,"tilted plane: depth of each line, from line 56"
+0802a0ec,8,W1,get_active_player get_global4_byte0 get_global4_byte1 get_global4_byte2 get_hp get_hp_max get_ki get_ki_max get_player_name script_active_arg script_actor script_begin_effects script_block_cells script_block_middle script_camera_default script_change_form script_clear_bit0 script_clear_bit1 script_clear_flag script_effect_24d04 script_effect_24d1c script_effect_24ef4 script_effect_24f1c script_effect_25084 script_effect_25098 script_effect_250ac script_effect_2527c script_effect_25290 script_effect_256cc script_effect_256e0 script_effect_256f4 script_effect_25708 script_effect_259c4 script_effect_259d8 script_effect_259ec script_effect_25a00 script_effect_25d94 script_effect_2606c script_effect_262f4 script_effect_26394 script_effect_default script_effect_point script_effect_target script_effect_target_point script_end_effects script_enter_direct script_enter_fade script_event16 script_event4_off script_event4_on script_flag script_follow script_free_cells script_free_middle script_hide_layer script_hp script_hp_max script_indicator script_indicator_args script_item_count script_ki script_ki_max script_layer_control script_level script_map_arg script_map_mode0 script_map_mode1 script_map_off script_map_on script_map_reset script_map_spawn script_mark_id script_model script_music script_not_flag script_party_args script_party_bit2 script_party_bit3 script_play_sound script_play_volume script_player_name_upper script_query_915a script_raise_level script_replace_actor script_reset_forms script_restore_map script_scene_2478c script_set_ability script_set_bit0 script_set_bit1 script_set_bit5 script_set_flag script_set_hp script_set_ki script_shake script_show_layer script_spawn script_spawn_15d98 script_spawn_16042 script_spawn_16a14 script_spawn_1b0f4 script_spawn_large script_spawn_rect script_spawn_small script_stop_music script_stop_sound script_stop_sounds script_switch_player script_switch_reset script_take_item script_take_items script_toggle script_transformed script_unpack_position,
+0802a0f4,28,W1,script_helpers.c,
+0802a110,8,W1,script_helpers.c,
+0802a118,4,W1,script_reads.c,script: first argument of attach_pair
+0802a11c,4,W1,script_reads.c,script: second argument of attach_pair
+0802a120,64,B16,script_reads.c,script_spawn_small: passed to 0801C501
+0802a160,64,B16,script_reads.c,script_spawn_large: passed to 0801C501
+0802a4a8,4,W1,camera_follow,
+0802a4ac,4,W1,camera_start_pan camera_tick_pan,
+0802a4b0,4,W1,camera_tick_shake,
+0802a4b4,4,W1,run_script script_dispose script_init,
+0802a4c8,12,W1,create_formatted create_speech open_text_box update_speech,
+0802a4d4,8,P,,window position
+0802a4dc,8,P,talk_rule,default answer
+0802a4e4,4,W1,,rule: function pointer
+0802a768,4,W1,,unknown
+0802a84c,4,W1,current_area load_record restore_position save_position script_condition set_record_status store_record,
+0802a850,4,W1,script_helpers.c,
+0802a854,4,W1,script_helpers.c,
+0802a858,4,W1,script_helpers.c,
+0802a85c,4,W1,script_helpers.c,
+0802a860,8,P,script_helpers.c,script_condition context
+0802a958,4,W1,slot_location,
+0802a95c,8,W1,option_effects option_music put_option read_options write_options,
+0802a9a4,20,W1,leave_debug_menu tick_debug_menu,
+0802a9b8,8,W1,dialogue_update,
+0802a9c0,4,W1,tick_dialogue_script,
+0802a9c4,24,W1,world_shortcuts,
+0802a9dc,12,W1,draw_world_actors world_finish world_update,
+0802afe8,12,W1,actor_scene_keys create_actor_scene destroy_actor_scene,
+0802aff4,8,W1,tick_intro,
+0802affc,4,W1,open_ask,
+0802b000,12,W1,draw_paged_labels tick_paged,
+0802b178,16,W1,create_item_screen item_row_count use_item_row,
+0802b188,4,W1,create_note_screen draw_note_page next_screen_e07c_0b66e note_title,
+0802b18c,4,H2,menu_screens.c,"note titles, by page"
+0802b190,4,W1,,unknown
+0802b1a0,8,W1,menu_screens.c,drawing of the note pages
+0802b1a8,4,W1,,unknown
+0802b1ac,20,W1,draw_choice open_choice open_choice_dark tick_choice,
+0802b1c0,12,W1,create_options destroy_options draw_options tick_options,
+0802b214,16,W1,create_pause_options destroy_pause_options draw_pause_options tick_pause_options,
+0802b224,8,H2,,unknown
+0802b22c,24,W1,animate_save_menu control_save_menu create_save_menu destroy_save_menu leave_save_menu select_save_row tick_save_menu,
+0802b26c,12,W1,draw_language_menu leave_language_menu tick_language_menu,
+0802b278,16,W1,close_member_menu create_member_menu leave_member_menu member_menu_keys next_ready_member previous_ready_member show_member_entry start_member_menu tick_member_menu,
+0802b288,12,W1,create_member_pages draw_form_page draw_stats_page draw_technique_page localized_row,
+0802b2ec,12,W1,open_question,
+0802b3b8,12,W1,draw_filled_slider draw_slider slider_keys,
+0802b3c4,16,W1,cancel_button_scene draw_record leave_button_scene open_button_scene tick_button_scene,
+0802b5dc,20,W1,create_database database_faded database_list_keys database_text_keys draw_database open_database tick_database,
+0802bca8,24,W1,create_view_scene enter_region_map leave_region_map steer_region_map,
+0802bcc0,20,W1,create_entry_page enter_entry_page leave_entry_page steer_entry_page write_entry_page,
+0802c244,16,W1,choose_target create_picker enter_picker,
+0802c864,4,W1,actors_are_done create_actor_wait destroy_actor_wait,
+0802c868,4,W1,button_pressed,
+0802c86c,8,W1,tick_item_scene,
+0802c874,4,W1,enter_logo leave_logo,
+0802c878,16,W1,add_item_script obtain_item play_item_music raise_endurance raise_power raise_strength restore_all restore_hp restore_ki,
+0802c888,12,W1,run_game,
+0802c894,4,W1,tick_11ce2,
+0802c898,4,W1,begin_11dc0,
+0802c89c,28,W1,finish_attack follow_dash follow_idle follow_rest press_a try_move use_command walk_input,
+0802c8b8,64,R,actor.c,"AHEAD: zone in front of the actor, by direction"
+0802c8f8,64,R,actor.c,"REACH: hit zone, by direction"
+0802c938,36,B4,movement.c,direction faced for each arrow key
+0802c95c,32,P,actor.c,"DASH: running steps, by direction"
+0802c97c,32,P,begin_fall follow_charge move_recoil,"recoil vectors, by direction"
+0802c99c,32,P,actor.c,"CHARGE_STEP, by direction"
+0802c9bc,64,R,actor.c,"CHARGE_REACH, by direction"
+0802c9fc,32,P,push_forward,"forward push, by direction"
+0802ca1c,16,W1,begin_charge_pose change_form end_form_pose enter_45 enter_46 enter_47 enter_48 enter_49 enter_50 enter_51 exit_45 fire_50 ki_fire ki_input special_exit_12a2a special_exit_12b28 stop_charge_sound tick_charge_pose tick_form_pose tick_three_shots update_45 update_46 update_47 update_48 update_49 update_51,
+0802ca2c,8,P,special.c,relative position
+0802ca34,288,W6,actor_paths.c,"sparks: start, speed, bytes, image; three per direction"
+0802cb54,48,W3,enter_45,"Anchor: offset and priority, by direction"
+0802cb84,96,W3,enter_46 enter_47 enter_48 update_48,"Anchor: offset and priority, loaded then not loaded"
+0802cbe4,48,W3,special.c,"Anchor: offset and priority, by direction"
+0802cc14,32,P,special.c,"launch offsets, by direction"
+0802cc34,48,W3,enter_49 enter_50 fire_50 update_49,"Anchor: offset and priority, by direction"
+0802cc64,32,P,special.c,"launch offsets, by direction"
+0802cc84,64,R,special.c,"hit zone, by direction"
+0802ccc4,32,P,special.c,"offsets, by direction"
+0802cce4,32,P,update_51,"offsets, by direction"
+0802cd04,32,P,special.c,"offsets, by direction"
+0802cd24,8,W1,init_form_13682 init_form_137a8 init_form_138a2 init_player play_form_sound_1364e play_form_sound_13774 play_form_sound_1386e regenerate stop_form_sound_1366a stop_form_sound_13790 stop_form_sound_1388a tick_form_135fe tick_form_136da tick_form_137fe tick_form_138f8,
+0802cd88,4,W1,tick_shot_13b7e,
+0802cd8c,4,W1,tick_shot_13cda,
+0802cd90,4,W1,burst_at_point burst_on_actor,
+0802cd94,4,W1,tick_point_shot,
+0802cd98,4,W1,begin_beam_effect tick_beam_effect,
+0802cd9c,32,P,actor.c,offset by direction
+0802cdbc,4,W1,play_effect_sound,
+0802cdc0,4,W1,remove_effect,
+0802cdc4,4,W1,probe_effect,
+0802cdc8,4,W1,init_sprite release_actor reset_tiles_26d18,
+0802cdcc,4,W1,base_message,
+0802cdd0,8,W1,create_person free_person_cells person_message take_person_cells,
+0802cdd8,12,W1,create_enemy destroy_enemy detach_enemy drop_reward enemy_damage fits_enemy fits_rect grant_active_xp mark_enemy mark_rect queue_reward,
+0802cde4,124,W4,enemy_in_state enemy_message enter_enemy_state free_enemy_cells take_enemy_cells,ENEMY_STATES: state objects in RAM
+0802ce60,4,W1,box_message place_frame,
+0802ce64,8,W1,steer_flight,
+0802ce6c,4,W1,attach_controller heal_player receive_hit refresh_member take_damage,
+0802ce70,4,W1,,unknown
+0802ce74,8,P,actor.c,default answer
+0802ce7c,208,W4,enter_state expose_player in_state player_message refresh_controller,player states: objects in RAM
+0802cf4c,4,B4,tick_portrait,portrait directions
+0802cf50,16,W4,enter_fixed_state fixed_in_state,still actor states
+0802cf60,124,W4,enter_walker_state walker_in_state,wanderer states
+0802cfdc,8,W1,enter_label_state,
+0802cfe4,4,W1,destroy_sprite_27698,
+0802cfe8,8,W1,create_item destroy_sprite_276d4 place_item take_item use_item_zone,
+0802cff0,4,W1,actor.c,
+0802cff4,8,W1,create_still destroy_sprite_273b4 place_still,
+0802cffc,4,W1,destroy_sprite_27bb4,
+0802d000,4,W1,create_solid_item destroy_sprite_2722c solid_item_message,
+0802d004,4,W1,actor.c,
+0802d008,4,W1,create_flicker destroy_sprite_27ed8,
+0802d00c,4,W1,create_arrow destroy_sprite_27a78,
+0802d430,4,W1,destroy_first_patch,
+0802d434,4,W1,create_marker destroy_sprite_27fa4 destroy_sprite_28058 tick_marker,
+0802d548,8,W1,create_cursor destroy_sprite_27fe0 tick_cursor,
+0802d71c,4,W1,create_ruler_x dispose_tile_canvas_10_28240,
+0802d720,4,W1,create_blinker destroy_sprite_2801c draw_blinker,
+0802d734,4,W1,create_ruler_y dispose_tile_canvas_10_281bc,
+0802d738,16,W1,can_transform ready_0 ready_1 ready_10 ready_2 ready_3 ready_4 ready_5 ready_6 ready_7 ready_8 ready_9 start_5 start_6,
+0802d748,64,R,special.c,"hit zone, by direction"
+0802d788,12,W1,destroy_sprite_27178 explode_46 tick_46,
+0802d794,32,P,launch_46,"speeds, by direction"
+0802d7b4,12,W1,destroy_sprite_27a00 launch_47 tick_47,
+0802d7c0,32,P,special.c,"speeds, by direction"
+0802d7e0,8,W1,create_flash destroy_sprite_27378 tick_flash visible_flash,
+0802d7e8,12,W1,create_beam destroy_sprite_2788c draw_beam fire_beam step_beam,
+0802d7f4,32,P,actor.c,"BEAM_STEPS, by direction"
+0802d814,16,W4,actor.c,"BEAM_ATTRIBUTES, by direction"
+0802d824,12,W1,destroy_sprite_27710,
+0802d830,32,P,ki_create ki_spawn ki_tick,"speeds, by direction"
+0802d850,4,W1,destroy_sprite_271b4,
+0802d854,8,W1,create_puff destroy_puff puff_message spawn_puff tick_puff,
+0802d85c,32,P,,"speeds, by direction"
+0802d87c,8,W1,burst_lob destroy_sprite_271f0 tick_lob,
+0802d884,32,P,,speeds
+0802d8a4,8,W1,create_48 destroy_48 draw_ray launch_48 project_ray stop_48 tick_48,
+0802d8ac,4,W1,bursts.c,
+0802d8b0,32,P,special.c,unit direction
+0802d8d0,16,R,draw_ray,SCREEN
+0802d8e0,8,W1,destroy_sprite_2774c launch_45 tick_45,
+0802d8e8,32,P,special.c,unit direction
+0802d908,12,W1,destroy_sprite_27268,
+0802d914,32,P,burst_line_shot create_line_shot tick_line_shot,"speeds, by direction"
+0802d934,12,W1,burst_fan_shot destroy_sprite_27788 launch_fan_shot tick_fan_shot,
+0802d940,8,W1,create_aimed_shot destroy_sprite_27ab4 tick_aimed_shot,
+0802d948,8,W1,create_small_aimed destroy_sprite_27f14 tick_small_aimed,
+0802d950,4,W1,tick_scene_beam,
+0802d954,12,W1,create_49 destroy_49 launch_49 project_49 stop_49 tick_49,
+0802d960,32,P,special.c,unit direction
+0802d980,12,W1,acquire_shared_tiles create_51 destroy_51 destroy_spark draw_spark explode_51 receive_spark release_spark tick_51 tick_spark visible_spark,
+0802d98c,32,P,launch_51 stop_51,"speeds, by direction"
+0802d9ac,12,W1,destroy_sprite_275b0,
+0802d9b8,32,P,create_50 impact_50 tick_50,"speeds, by direction"
+0802d9d8,12,W1,destroy_sprite_27924,
+0802d9e4,32,P,create_small_shot receive_small_shot tick_small_shot,"speeds, by direction"
+0802da04,8,W1,flash_fixed_speed flash_random_speed reset_tiles_27960 shot_in_view shot_init shot_project,
+0802da0c,4,W1,create_four_frames destroy_sprite_27b78,
+0802dac8,4,W1,create_map_label destroy_sprite_280c0 draw_label redraw_label,
+0802dacc,4,W1,map_objects.c,
+0802dad0,4,W1,map_objects.c,
+0802dad4,8,W1,destroy_sprite_27d10,
+0802daec,8,W1,create_shard destroy_shard hide_shard place_shard shard_message show_shard tick_shard,
+0802daf4,16,R,map_objects.c,"screen, minus seven pixels"
+0802db04,12,W1,break_breakable breakable_message create_breakable hit_breakable place_breakable unmount_breakable,
+0802db10,32,P,map_objects.c,speeds
+0802db30,16,W1,create_window dispose_tile_canvas_7c,
+0802db5c,4,W1,create_side_bar destroy_sprite_27da8 draw_side_bar tick_side_bar,
+0802df20,4,W1,create_dot destroy_sprite_27080,
+0802df24,8,W1,create_spot destroy_sprite_280fc draw_spot spot_message,
+0802df6c,4,W1,create_centre_mark destroy_sprite_27a3c,
+0802dfb0,4,W1,create_scaled_group create_scaled_piece destroy_scaled_group place_scaled_piece release_scaled_group restore_scaled_group restore_scaled_piece scaled_first_tile take_scaled_tiles,
+0802dfb4,4,W1,scenery.c,
+0802dfb8,16,W1,create_panel dispose_tile_canvas_10_27bf0 draw_panel tick_panel,
+0802dfc8,4,W1,tick_fade,
+0802dfcc,4,W1,create_picture destroy_sprite_278d4,
+0802dfd0,8,W1,create_flat_group create_flat_piece destroy_flat_group draw_flat_piece flat_first_tile flat_piece_visible release_flat_group restore_flat_group restore_flat_piece take_flat_tiles,
+0802dfd8,16,W1,create_status destroy_sprite_270bc draw_status slide_status status_message tick_status,
+0802e890,12,W1,banner_visible close_banner create_banner destroy_sprite_277c4 render_banner,
+0802e89c,16,W4,,unknown
+0802e8ac,8,W1,caption_message create_caption dispose_tile_canvas_18 render_caption,
+0802e8b4,12,W1,draw_actors free_sprite_tiles restore_actors show_actors suspend_actors take_sprite_tiles,
+0802e8c0,96,P,make_tile_room sprite_dimensions,sprite sizes by attributes
+0802e920,8,W1,,
+0802e928,4,B4,create_passage init_passage use_passage,key of each direction
+0802e92c,8,P,use_script_zone,default answer
+0802e934,16,W1,use_save_zone,
+0802e944,8,P,map_screen.c,default answer
+0802e94c,24,W1,use_scene_zone,
+0802e964,4,B4,create_exit init_exit use_exit,key of each direction
+0802e968,4,W1,use_signal_zone,
+0802e96c,4,W1,check_zones,
+0802e970,4,W1,source_on_a,
+0802e974,4,W1,source_on_a_facing,
+0802e978,4,W1,source_on_entry,
+0802e97c,4,W1,source_once,
+0802e980,8,W1,source_once_held,
+087d6d7c,299,S23,runtime_support.c,"library error messages, 23 bytes each"
+087d6ea7,1,Z,,alignment
+087d6ea8,12,T,,save library signature
+087d6eb4,12,E,select_eeprom,"4 Kbit EEPROM: bytes, pages, bus wait, address bits"
+087d6ec0,12,E,select_eeprom,"64 Kbit EEPROM: bytes, pages, bus wait, address bits"
+087d6ecc,8,H4,write_page,timer: reload and control; the rest is unknown
+087d6ed4,88,W1,,EEPROM library variables
